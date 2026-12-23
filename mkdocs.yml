@@ -1,0 +1,140 @@
+site_name: Signal to Strategy
+site_description: From the plant floor to the boardroom. A learning-in-public hub on IT/OT architecture, cloud, data, AI and leadership.
+site_url: https://ranjangupta-bigdata.github.io/itot-architect-journey/
+repo_url: https://github.com/RanjanGupta-BigData/itot-architect-journey
+repo_name: Signal to Strategy
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  custom_dir: overrides
+  icon:
+    logo: material/sine-wave
+  favicon: assets/favicon.svg
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+  - social:
+      enabled: !ENV [CI, false]
+  - git-revision-date-localized:
+      type: date
+      fallback_to_build_date: true
+      enable_creation_date: false
+      strict: false
+      exclude:
+        - blog/*
+  - tags
+  - blog:
+      blog_dir: blog
+      post_date_format: long
+
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - pymdownx.details
+  - pymdownx.mark
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - IT/OT Architecture:
+      - itot/index.md
+      - Roadmap:
+          - itot/roadmap/index.md
+          - Master plan (12 months): itot/roadmap/master-plan.md
+          - Weekly routine: itot/roadmap/weekly-routine.md
+          - Progress tracker: itot/roadmap/tracker.md
+          - What not to learn: itot/roadmap/what-not-to-learn.md
+          - Certifications: itot/roadmap/certifications.md
+      - Syllabus:
+          - itot/syllabus.md
+          - 01 OT fundamentals: itot/01-ot-fundamentals/index.md
+          - 02 MQTT:
+              - itot/02-mqtt/index.md
+              - Lesson 1 - What is MQTT: itot/02-mqtt/lesson-01.md
+              - Lesson 2 - Topics and wildcards: itot/02-mqtt/lesson-02.md
+              - Lesson 3 - Retained messages: itot/02-mqtt/lesson-03.md
+          - 03 OPC UA: itot/03-opc-ua/index.md
+          - 04 Ignition: itot/04-ignition/index.md
+          - 05 Sparkplug B: itot/05-sparkplug-b/index.md
+          - 06 Unified Namespace: itot/06-uns/index.md
+          - 07 Siemens and WinCC OA: itot/07-siemens-wincc-oa/index.md
+          - 08 Industrial data platform: itot/08-data-platform/index.md
+          - 09 Azure: itot/09-azure/index.md
+          - 10 OT security: itot/10-ot-security/index.md
+          - 11 Manufacturing business: itot/11-manufacturing-business/index.md
+          - 12 Industrial AI: itot/12-industrial-ai/index.md
+          - 13 Enterprise architecture: itot/13-enterprise-architecture/index.md
+      - Glossary: itot/glossary.md
+      - Labs:
+          - itot/labs/index.md
+          - Lab 1 - MQTT basics: itot/labs/lab-01.md
+      - Projects: itot/projects/index.md
+      - Architecture decisions:
+          - itot/adr/index.md
+          - ADR template: itot/adr/template.md
+          - ADR-0001 Learning journal on MkDocs: itot/adr/0001-learning-journal-on-mkdocs.md
+  - Cloud & DevOps: cloud-devops/index.md
+  - Data & Streaming: data-streaming/index.md
+  - AI: ai/index.md
+  - Leadership & Career:
+      - leadership-career/index.md
+      - Career path 2027-2031: leadership-career/career-path.md
+      - Leadership track: leadership-career/leadership.md
+  - Blog:
+      - blog/index.md
+
+extra:
+  giscus:
+    repo: RanjanGupta-BigData/itot-architect-journey
+    repo_id: "R_kgDOWfKuhw"
+    category: Comments
+    category_id: "DIC_kwDOWfKuh84DONVJ"
